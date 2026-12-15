@@ -26,6 +26,7 @@ For Convex backend development, run `pnpx convex dev` alongside the Expo dev ser
 
 - `EXPO_PUBLIC_CONVEX_URL` — Convex deployment URL (required for the app to start)
 - `EXPO_PUBLIC_POSTHOG_API_KEY` — PostHog analytics key (not required for dev envs)
+- `EXPO_PUBLIC_SENTRY_DSN` — Sentry DSN (not required for dev envs; Sentry stays disabled without it)
 - `APP_ENV=production` — must be set for production builds (controls app name, bundle ID, icon, Sentry)
 - `GOOGLE_SERVICES_JSON` — path to Firebase config (production Android only)
 

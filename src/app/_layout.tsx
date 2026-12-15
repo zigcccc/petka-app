@@ -33,11 +33,13 @@ const convex = new ConvexReactClient(process.env.EXPO_PUBLIC_CONVEX_URL!, {
   unsavedChangesWarning: false,
 });
 
+// The DSN is injected at build time (GitHub secret / EAS environment), so builds of this public repo made without it
+// report nothing.
+const sentryDsn = Constants.debugMode ? undefined : process.env.EXPO_PUBLIC_SENTRY_DSN;
+
 Sentry.init({
-  enabled: !Constants.debugMode,
-  dsn: Constants.debugMode
-    ? undefined
-    : 'https://5239823974f8936789a62d8edb9beeb6@o4506279940587520.ingest.us.sentry.io/4509553115791360',
+  enabled: Boolean(sentryDsn),
+  dsn: sentryDsn,
   sendDefaultPii: true,
   replaysSessionSampleRate: 0.1,
   replaysOnErrorSampleRate: 1,
